@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: survival_by_class
+    description: "Analyse de survie agrégée par classe de billet"
+    columns:
+      - name: ticket_class
+        description: "Classe du billet (1, 2, 3)"
+        tests:
+          - unique
+          - not_null
+      - name: total_passengers
+        description: "Nombre total de passagers dans cette classe"
+        tests:
+          - not_null
+      - name: survival_rate_pct
+        description: "Taux de survie en pourcentage"
+
+  - name: passenger_demographics
+    description: "Démographie des passagers par tranche d'âge, genre et classe"
+    columns:
+      - name: age_group
+        description: "Tranche d'âge (Child, Teenager, Young_Adult, Adult, Senior)"
+        tests:
+          - not_null
+      - name: passenger_count
+        description: "Nombre de passagers dans ce segment"
+        tests:
+          - not_null
+
+  - name: family_analysis
+    description: "Analyse de l'impact de la structure familiale sur la survie"
+    columns:
+      - name: family_type
+        description: "Type de groupe (Solo, Couple, Small Family, Large Family)"
+        tests:
+          - not_null
+      - name: passenger_count
+        description: "Nombre de passagers"
+        tests:
+          - not_null
+
+  - name: analytics_titanic_enriched
+    description: "Titanic enrichi avec données pays (REST Countries)"
+    columns:
+      - name: passenger_id
+        description: "Identifiant unique du passager"
+        tests:
+          - unique
+          - not_null
+      - name: embarkation_city
+        description: "Nom de la ville d'embarquement (Southampton, Cherbourg, Queenstown)"
+      - name: embarkation_country
+        description: "Nom du pays d'embarquement"
+      - name: country_population
+        description: "Population du pays d'embarquement"
+      - name: country_region
+        description: "Région du monde du pays d'embarquement"

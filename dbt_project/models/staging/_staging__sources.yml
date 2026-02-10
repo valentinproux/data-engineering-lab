@@ -1,0 +1,77 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Données brutes chargées dans DuckDB"
+    schema: raw
+    tables:
+      - name: titanic
+        description: "Dataset Titanic - 891 passagers avec informations de survie"
+        columns:
+          - name: PassengerId
+            description: "Identifiant unique du passager"
+            tests:
+              - unique
+              - not_null
+          - name: Survived
+            description: "0 = Non, 1 = Oui"
+            tests:
+              - accepted_values:
+                  values: [0, 1]
+          - name: Pclass
+            description: "Classe du billet (1 = 1ère, 2 = 2ème, 3 = 3ème)"
+            tests:
+              - accepted_values:
+                  values: [1, 2, 3]
+          - name: Name
+            description: "Nom complet du passager"
+            tests:
+              - not_null
+          - name: Sex
+            description: "Genre du passager"
+            tests:
+              - accepted_values:
+                  values: ['male', 'female']
+          - name: Age
+            description: "Âge en années (peut être NULL)"
+          - name: SibSp
+            description: "Nombre de frères/soeurs/conjoints à bord"
+          - name: Parch
+            description: "Nombre de parents/enfants à bord"
+          - name: Ticket
+            description: "Numéro de billet"
+          - name: Fare
+            description: "Prix du billet"
+          - name: Cabin
+            description: "Numéro de cabine (souvent NULL)"
+          - name: Embarked
+            description: "Port d'embarquement (C=Cherbourg, Q=Queenstown, S=Southampton)"
+
+      - name: countries
+        description: "Données pays depuis REST Countries API (~250 pays)"
+        columns:
+          - name: alpha2_code
+            description: "Code ISO alpha-2 du pays (ex: FR, GB)"
+            tests:
+              - unique
+              - not_null
+          - name: country_name
+            description: "Nom courant du pays"
+            tests:
+              - not_null
+          - name: population
+            description: "Population du pays"
+          - name: region
+            description: "Région du monde (Europe, Asia, etc.)"
+
+      - name: weather
+        description: "Données météo depuis Open-Meteo API (ports du Titanic)"
+        columns:
+          - name: city
+            description: "Nom de la ville / port"
+            tests:
+              - not_null
+          - name: date
+            description: "Date de la mesure météo"
+            tests:
+              - not_null

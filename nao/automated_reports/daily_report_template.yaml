@@ -1,0 +1,80 @@
+# ============================================================
+# Template de rapport quotidien
+# ============================================================
+# Ce fichier définit les questions à poser automatiquement
+# pour générer le rapport d'analytics quotidien.
+#
+# Usage :
+#   python flows/nao_integration_flow.py
+#   make flow-report
+
+report_name: "Daily Analytics Report"
+description: "Rapport quotidien automatique sur les données Titanic"
+
+sections:
+  - name: "Vue d'ensemble"
+    questions:
+      - question: "Combien de passagers dans la base ?"
+        sql: "SELECT COUNT(*) as total_passagers FROM staging.stg_titanic;"
+      
+      - question: "Quel est le taux de survie global ?"
+        sql: >
+          SELECT ROUND(100.0 * SUM(CASE WHEN survived THEN 1 ELSE 0 END) / COUNT(*), 1) 
+          as taux_survie_pct FROM staging.stg_titanic;
+      
+      - question: "Combien de tables dans le warehouse ?"
+        sql: >
+          SELECT table_schema, COUNT(*) as nb_tables 
+          FROM information_schema.tables 
+          WHERE table_schema IN ('raw', 'staging', 'analytics')
+          GROUP BY table_schema ORDER BY table_schema;
+
+  - name: "Analyse de survie"
+    questions:
+      - question: "Taux de survie par classe ?"
+        sql: >
+          SELECT ticket_class,
+            COUNT(*) as total,
+            SUM(CASE WHEN survived THEN 1 ELSE 0 END) as survivants,
+            ROUND(100.0 * SUM(CASE WHEN survived THEN 1 ELSE 0 END) / COUNT(*), 1) as taux_survie_pct
+          FROM staging.stg_titanic
+          GROUP BY ticket_class ORDER BY ticket_class;
+      
+      - question: "Taux de survie par genre ?"
+        sql: >
+          SELECT gender,
+            COUNT(*) as total,
+            ROUND(100.0 * SUM(CASE WHEN survived THEN 1 ELSE 0 END) / COUNT(*), 1) as taux_survie_pct
+          FROM staging.stg_titanic GROUP BY gender;
+      
+      - question: "Taux de survie enfants vs adultes ?"
+        sql: >
+          SELECT 
+            CASE WHEN age < 12 THEN 'Enfant' WHEN age < 18 THEN 'Ado' ELSE 'Adulte' END as categorie,
+            COUNT(*) as total,
+            ROUND(100.0 * SUM(CASE WHEN survived THEN 1 ELSE 0 END) / COUNT(*), 1) as taux_survie_pct
+          FROM staging.stg_titanic GROUP BY categorie;
+
+  - name: "Enrichissement"
+    questions:
+      - question: "Combien de pays dans la table countries ?"
+        sql: "SELECT COUNT(*) as nb_pays FROM staging.stg_countries;"
+      
+      - question: "Passagers par pays d'embarquement ?"
+        sql: >
+          SELECT embarkation_country, embarkation_city,
+            COUNT(*) as passagers,
+            ROUND(100.0 * SUM(CASE WHEN survived THEN 1 ELSE 0 END) / COUNT(*), 1) as taux_survie_pct
+          FROM analytics.analytics_titanic_enriched
+          GROUP BY embarkation_country, embarkation_city
+          ORDER BY passagers DESC;
+
+  - name: "Météo des ports"
+    questions:
+      - question: "Météo moyenne par port ?"
+        sql: >
+          SELECT port_city,
+            ROUND(AVG(temp_mean_celsius), 1) as temp_moy,
+            ROUND(SUM(precipitation_mm), 1) as precip_total_mm,
+            ROUND(MAX(wind_max_kmh), 1) as vent_max
+          FROM staging.stg_weather GROUP BY port_city;

@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: stg_titanic
+    description: "Passagers du Titanic - données nettoyées et standardisées"
+    columns:
+      - name: passenger_id
+        description: "Identifiant unique du passager"
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        description: "Nom complet du passager"
+        tests:
+          - not_null
+      - name: title
+        description: "Titre extrait du nom (Mr, Mrs, Miss, etc.)"
+      - name: title_group
+        description: "Titre regroupé (Mr, Mrs, Miss, Master, Other)"
+        tests:
+          - accepted_values:
+              values: ['Mr', 'Mrs', 'Miss', 'Master', 'Other']
+      - name: gender
+        description: "M ou F"
+        tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: age
+        description: "Âge (imputé si manquant)"
+        tests:
+          - not_null
+      - name: age_was_imputed
+        description: "True si l'âge a été imputé"
+      - name: ticket_class
+        description: "Classe du billet (1, 2 ou 3)"
+        tests:
+          - accepted_values:
+              values: [1, 2, 3]
+      - name: fare_amount
+        description: "Prix du billet"
+      - name: embarkation_port
+        description: "Port d'embarquement (C, Q ou S)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['C', 'Q', 'S']
+      - name: family_size
+        description: "Nombre de membres de famille à bord"
+      - name: survived
+        description: "True si le passager a survécu"
+        tests:
+          - not_null
+
+  - name: stg_countries
+    description: "Données pays nettoyées depuis REST Countries API"
+    columns:
+      - name: country_code_2
+        description: "Code ISO alpha-2 (ex: FR, GB, IE)"
+        tests:
+          - unique
+          - not_null
+      - name: country_code_3
+        description: "Code ISO alpha-3 (ex: FRA, GBR, IRL)"
+        tests:
+          - unique
+          - not_null
+      - name: country_name
+        description: "Nom courant du pays"
+        tests:
+          - not_null
+      - name: capital_city
+        description: "Capitale du pays"
+      - name: region
+        description: "Région du monde"
+      - name: population
+        description: "Population du pays"
+      - name: titanic_embarkation_code
+        description: "Code port Titanic (S, C, Q) si applicable, sinon NULL"
+
+  - name: stg_weather
+    description: "Données météo nettoyées depuis Open-Meteo API (ports du Titanic)"
+    columns:
+      - name: port_city
+        description: "Nom de la ville / port"
+        tests:
+          - not_null
+      - name: embarkation_code
+        description: "Code port Titanic (S, C, Q)"
+        tests:
+          - accepted_values:
+              values: ['S', 'C', 'Q']
+      - name: weather_date
+        description: "Date de la mesure météo"
+        tests:
+          - not_null
+      - name: temp_mean_celsius
+        description: "Température moyenne en °C"
+      - name: precipitation_mm
+        description: "Précipitations en mm"
+      - name: weather_description
+        description: "Description textuelle des conditions"

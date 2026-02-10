@@ -214,3 +214,45 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Data Engineering Lab ----
+
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
+
+# Data directory (generated at runtime)
+data/warehouse.duckdb
+data/exports/*.csv
+data/exports/*.json
+data/exports/*.parquet
+!data/exports/.gitkeep
+data/raw/*.csv
+!data/raw/.gitkeep
+
+# dbt artifacts
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/.user.yml
+
+# Prefect
+.prefect/
+.prefectignore
+
+# NAO
+nao/.venv/
+nao/logs/
+nao/databases/
+nao/.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.cursor/

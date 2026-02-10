@@ -1,0 +1,66 @@
+# ============================================================
+# Prefect - Configuration du projet Data Engineering Lab
+# ============================================================
+#
+# Ce fichier définit les déploiements Prefect pour ce projet.
+#
+# Usage :
+#   prefect deploy --all          # Déployer tous les flows
+#   prefect deploy --name etl     # Déployer un flow spécifique
+#
+# Documentation : https://docs.prefect.io/latest/concepts/deployments/
+
+name: data-engineering-lab
+
+# Préfixe pour tous les déploiements
+prefect-version: ">=2.14.0"
+
+# ── Déploiements ─────────────────────────────────────────────
+
+deployments:
+  # --- ETL Flow : pipeline simple ---
+  - name: etl
+    entrypoint: flows/etl_flow.py:etl_flow
+    description: "Pipeline ETL simple : lit raw.titanic, transforme, sauve dans staging"
+    tags:
+      - etl
+      - titanic
+    parameters:
+      source_table: "raw.titanic"
+      target_table: "staging.titanic_test"
+    # Schedule : décommente pour activer
+    # schedule:
+    #   cron: "0 6 * * *"           # Tous les jours à 6h
+    #   timezone: "Europe/Paris"
+
+  # --- dbt Flow : exécution dbt ---
+  - name: dbt
+    entrypoint: flows/dbt_flow.py:dbt_flow
+    description: "Pipeline dbt : debug → run → test"
+    tags:
+      - dbt
+      - transform
+    parameters:
+      select: null
+      skip_debug: false
+      skip_tests: false
+    # Schedule : décommente pour activer
+    # schedule:
+    #   cron: "30 6 * * *"          # Tous les jours à 6h30
+    #   timezone: "Europe/Paris"
+
+  # --- Full Pipeline : pipeline complet ---
+  - name: full-pipeline
+    entrypoint: flows/full_pipeline_flow.py:full_pipeline_flow
+    description: "Pipeline complet : ingestion → dbt → qualité → notification"
+    tags:
+      - pipeline
+      - full
+      - production
+    parameters:
+      skip_dbt: false
+    # Schedule : décommente pour activer
+    # schedule:
+    #   cron: "0 7 * * 1"           # Chaque lundi à 7h
+    #   timezone: "Europe/Paris"
+    #   active: true

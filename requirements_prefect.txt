@@ -1,0 +1,11 @@
+# ============================================================
+# Dépendances Prefect - Data Engineering Lab
+# ============================================================
+#
+# Installation :
+#   pip install -r requirements_prefect.txt
+#
+# Ces packages s'ajoutent aux dépendances de base (requirements.txt).
+
+prefect>=2.14.0
+prefect-duckdb>=0.1.0

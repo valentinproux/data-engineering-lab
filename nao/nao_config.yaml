@@ -1,0 +1,36 @@
+# ============================================================
+# NAO - Configuration principale
+# ============================================================
+# Documentation : https://docs.getnao.io/nao-agent/context-builder/configuration
+
+project_name: data-engineering-lab
+
+# ── Connexion DuckDB ─────────────────────────────────────────
+databases:
+  - name: warehouse
+    type: duckdb
+    path: /Users/proux/Documents/projets/data-engineering-lab/data/warehouse.duckdb
+    accessors:
+      - columns
+      - description
+      - preview
+      - profiling
+    include:
+      - raw.titanic
+      - raw.countries
+      - raw.weather
+      - staging.stg_titanic
+      - staging.stg_countries
+      - staging.stg_weather
+      - analytics.survival_by_class
+      - analytics.passenger_demographics
+      - analytics.family_analysis
+      - analytics.analytics_titanic_enriched
+    exclude: []
+
+# ── LLM Configuration ───────────────────────────────────────
+# Ollama se configure via l'interface web (Settings → LLM)
+llm: null
+
+# ── Pas de Slack pour l'instant ──────────────────────────────
+slack: null

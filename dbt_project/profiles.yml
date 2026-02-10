@@ -1,0 +1,7 @@
+data_engineering_lab:
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse.duckdb"
+      threads: 4
+  target: dev

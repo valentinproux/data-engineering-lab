@@ -1,0 +1,105 @@
+# ============================================================
+# Configuration des APIs - Data Engineering Lab
+# ============================================================
+#
+# Ce fichier centralise la configuration de toutes les APIs
+# utilisées dans les pipelines d'ingestion.
+#
+# Usage dans Python :
+#   import yaml
+#   with open("pipelines/config/api_config.yaml") as f:
+#       config = yaml.safe_load(f)
+
+# ── REST Countries API ───────────────────────────────────────
+rest_countries:
+  base_url: "https://restcountries.com"
+  endpoints:
+    all_countries: "/v3.1/all"
+    by_alpha_code: "/v3.1/alpha/{code}"
+    by_name: "/v3.1/name/{name}"
+    by_region: "/v3.1/region/{region}"
+  fields:
+    - name
+    - capital
+    - population
+    - region
+    - subregion
+    - area
+    - cca2
+    - cca3
+    - currencies
+    - languages
+    - latlng
+    - flags
+  rate_limit:
+    requests_per_second: 5
+    delay_between_requests: 0.2
+  retry:
+    max_retries: 3
+    backoff_factor: 1.0
+  timeout: 30
+  target_table: "raw.countries"
+
+# ── Open-Meteo API ──────────────────────────────────────────
+open_meteo:
+  base_url: "https://api.open-meteo.com"
+  endpoints:
+    forecast: "/v1/forecast"
+    archive: "/v1/archive"
+  daily_variables:
+    - temperature_2m_max
+    - temperature_2m_min
+    - temperature_2m_mean
+    - precipitation_sum
+    - rain_sum
+    - windspeed_10m_max
+    - windgusts_10m_max
+    - weathercode
+  titanic_ports:
+    Southampton:
+      latitude: 50.9097
+      longitude: -1.4044
+      country: "United Kingdom"
+      embarkation_code: "S"
+    Cherbourg:
+      latitude: 49.6337
+      longitude: -1.6222
+      country: "France"
+      embarkation_code: "C"
+    Queenstown:
+      latitude: 51.8503
+      longitude: -8.2943
+      country: "Ireland"
+      embarkation_code: "Q"
+  rate_limit:
+    requests_per_second: 2
+    delay_between_requests: 0.5
+  retry:
+    max_retries: 3
+    backoff_factor: 1.0
+  timeout: 30
+  target_table: "raw.weather"
+
+# ── JSONPlaceholder (test / demo) ───────────────────────────
+jsonplaceholder:
+  base_url: "https://jsonplaceholder.typicode.com"
+  endpoints:
+    users: "/users"
+    posts: "/posts"
+    comments: "/comments"
+    todos: "/todos"
+  rate_limit:
+    requests_per_second: 10
+    delay_between_requests: 0.1
+  retry:
+    max_retries: 2
+    backoff_factor: 0.5
+  timeout: 15
+  note: "Fake API pour tester les pipelines sans risque"
+
+# ── Configuration globale ───────────────────────────────────
+global:
+  duckdb_path: "data/warehouse.duckdb"
+  log_level: "INFO"
+  default_timeout: 30
+  default_retries: 3
