@@ -2,6 +2,8 @@
 
 > Environnement d'apprentissage Data Engineering moderne avec orchestration, transformations SQL et agent conversationnel IA.
 
+**État :** projet d'apprentissage. Phase 1 terminée (ingestion, dbt, Prefect, qualité, agent NL→SQL) ; phases 2 et 3 non commencées (voir [Roadmap](#roadmap)).
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![dbt](https://img.shields.io/badge/dbt-1.10+-orange.svg)](https://www.getdbt.com/)
@@ -353,7 +355,7 @@ data-engineering-lab/
 - [ ] ML models sur donnees transformees
 - [ ] Alerting avance (Slack webhook, email SMTP)
 
-### Phase 3 : Production
+### Phase 3 : Production (a venir)
 
 - [ ] Docker containerization
 - [ ] CI/CD GitHub Actions
