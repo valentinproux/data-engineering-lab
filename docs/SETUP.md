@@ -73,7 +73,7 @@ curl -fsSL https://ollama.ai/install.sh | sh
 
 ```bash
 # Cloner le projet
-git clone https://github.com/vqlentinn/data-engineering-lab.git
+git clone https://github.com/valentinproux/data-engineering-lab.git
 cd data-engineering-lab
 
 # Creer l'environnement virtuel

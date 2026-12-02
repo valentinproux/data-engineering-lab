@@ -12,7 +12,7 @@ Merci de contribuer a ce projet !
 
 ### Signaler un bug
 
-1. Verifier que le bug n'est pas deja signale dans les [Issues](https://github.com/vqlentinn/data-engineering-lab/issues)
+1. Verifier que le bug n'est pas deja signale dans les [Issues](https://github.com/valentinproux/data-engineering-lab/issues)
 2. Creer une nouvelle Issue avec :
    - Description claire du probleme
    - Etapes pour reproduire

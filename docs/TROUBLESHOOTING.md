@@ -281,4 +281,4 @@ Si aucune solution ci-dessus ne resout votre probleme :
 
 1. Verifier les logs dans `nao/logs/`
 2. Consulter le dashboard Prefect : http://localhost:4200
-3. Ouvrir une [Issue](https://github.com/vqlentinn/data-engineering-lab/issues) sur GitHub
+3. Ouvrir une [Issue](https://github.com/valentinproux/data-engineering-lab/issues) sur GitHub

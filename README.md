@@ -84,7 +84,7 @@ Ce projet est un environnement complet pour apprendre et pratiquer le Data Engin
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/vqlentinn/data-engineering-lab.git
+git clone https://github.com/valentinproux/data-engineering-lab.git
 cd data-engineering-lab
 
 # 2. Setup automatique (~5 min)
@@ -381,4 +381,4 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour les guidelines.
 
 ---
 
-**Contact** : Valentin PROUX - [@vqlentinn](https://github.com/vqlentinn)
+**Contact** : Valentin PROUX - [@valentinproux](https://github.com/valentinproux)
